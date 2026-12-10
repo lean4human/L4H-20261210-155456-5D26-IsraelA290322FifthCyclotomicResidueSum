@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155456-5D26-IsraelA290322FifthCyclotomicResidueSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n\\ge 2$, put $\\Phi_5(u)=u^4+u^3+u^2+u+1$ and let $a(n)$ be the least nonnegative residue modulo $n$ of the sum of all integers $1\\le u<n$ with $\\gcd(u,n)=\\gcd(\\Phi_5(u),n)=1$. Prove that $a(n)>0$ whenever $5\\mid n$.",
+          "title": "Robert Israel’s conjecture on the fifth cyclotomic residue sum (OEIS A290322)",
+          "value": "The conjecture asks whether restricting to units whose fifth cyclotomic value is also a unit forces their sum to be nonzero modulo every multiple of five in the sequence."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n\\ge 2$，令 $\\Phi_5(u)=u^4+u^3+u^2+u+1$。将所有满足 $1\\le u<n$ 且 $\\gcd(u,n)=\\gcd(\\Phi_5(u),n)=1$ 的整数 $u$ 相加，以 $a(n)$ 表示所得和模 $n$ 的最小非负余数。证明当 $5\\mid n$ 时，$a(n)>0$。",
+          "title": "Robert Israel 的第五分圆多项式剩余和猜想（OEIS A290322）",
+          "value": "猜想询问，对数列下标范围内每个能被 5 整除的模数，把第五分圆多项式取值也是单位的单位相加，所得和模该模数是否必定非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "OEIS A290322, first COMMENTS (%C) paragraph, January 23, 2024. The sequence heading and OFFSET (%O) specify the sum and its index range.",
+        "path": "README.md",
+        "prior_credit": "Robert Israel proposed the conjecture on January 23, 2024. His September 30, 2026 OEIS comment credits the proof to Wenlin Zhang and Haobo Ma with AI assistance. Their Trureturing theorem residue_sum_ne_zero proves the conjecture for every modulus in its stated range.",
+        "revision": "fbc7debbd95d718ea41cd9c11b65b621efbf42a7",
+        "sha256": "2258090c6b51a1e9c8ea8bb00c7ad5bb44b315ee2e1cf71ae310676ab352607e"
+      },
+      "state": "preparing",
+      "target_digest": "f26f3a885728ba85c41bbdff654a8d0bf226f0f232dcee503ef1adca8d9a0632"
+    }
+  }
 }
