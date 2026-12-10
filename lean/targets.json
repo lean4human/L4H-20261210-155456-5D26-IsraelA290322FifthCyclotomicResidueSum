@@ -24,6 +24,30 @@
           "value": "猜想询问，对数列下标范围内每个能被 5 整除的模数，把第五分圆多项式取值也是单位的单位相加，所得和模该模数是否必定非零。"
         }
       },
+      "review": {
+        "boundary_cases": "The source offset excludes zero and one, the finite interval excludes zero and n, and the least nonnegative residue may be zero. The conjecture addresses five and every higher positive multiple of five.",
+        "correspondence": {
+          "conclusion": "The finite sum modulo n is nonzero, equivalent to positive least nonnegative residue because the remainder is a natural number.",
+          "correspondence": "The frozen README, both actual published translations, the OEIS source and frozen Target.lean give the same complete mathematical proposition. The fixed upstream definitions and theorem have the same types, summation set, hypotheses and direction.",
+          "definitions": "The fifth cyclotomic polynomial, units whose polynomial values are units, the representatives from one through n minus one, and the natural remainder of their sum are represented by a290322Phi5, a290322GoodUnits, Finset.sum and natural modulo.",
+          "hypotheses": "The index is a natural number at least two, and five divides it. The two coprimality conditions determine each summand and correspond to the two unit conditions in the heading and Maple code.",
+          "reviewer": "site-review-zGkDRGCC7zdOSiuuiMSrks4t-LJq2Mj_TxtIp3cKU08",
+          "scope": "The first COMMENTS paragraph is the sole independent conjecture in the supplied OEIS entry. The companion sequence and stronger valuation result in the archive do not add an obligation to the original conjecture. The later proof announcement is credited separately.",
+          "source_statement": "OEIS A290322, sequence heading, OFFSET 2,4, and first COMMENTS paragraph dated January 23, 2024. The conjecture states that if n is divisible by five then a(n) is positive."
+        },
+        "dependencies": "The target uses Mathlib natural arithmetic, coprimality, finite intervals and sums. The proposed proof uses the precise fixed Trureturing declaration at revision 5c944556f920f3b2806b458e82866ad0544e7b5b. Server admission and repository CI provide formal verification.",
+        "domains": "Natural moduli n at least two. Representatives are natural numbers u with one less than or equal to u and u strictly below n. Modulo n uses the natural least nonnegative remainder.",
+        "evidence": {
+          "audit_sha256": "299aa87c376b37622a306d2071ae75226db153419712940eee9fb28133b89c97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d17c3c9e90747a88fb64b5339d89fcf05f77063327a2c1cda92a82550b861b1b"
+        },
+        "nonvacuity": "Five is an allowed modulus and the admissible representatives two, three and four at that modulus provide a concrete nonempty instance.",
+        "preparer": "site-publication-fbc7debbd95d718ea41cd9c11b65b621efbf42a7",
+        "reviewer": "site-review-zGkDRGCC7zdOSiuuiMSrks4t-LJq2Mj_TxtIp3cKU08",
+        "source_sha256": "2258090c6b51a1e9c8ea8bb00c7ad5bb44b315ee2e1cf71ae310676ab352607e",
+        "target_digest": "f26f3a885728ba85c41bbdff654a8d0bf226f0f232dcee503ef1adca8d9a0632"
+      },
       "source": {
         "authors": [
           "Robert Israel"
@@ -34,7 +58,7 @@
         "revision": "fbc7debbd95d718ea41cd9c11b65b621efbf42a7",
         "sha256": "2258090c6b51a1e9c8ea8bb00c7ad5bb44b315ee2e1cf71ae310676ab352607e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f26f3a885728ba85c41bbdff654a8d0bf226f0f232dcee503ef1adca8d9a0632"
     }
   }
