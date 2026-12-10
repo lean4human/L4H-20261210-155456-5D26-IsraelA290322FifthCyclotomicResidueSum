@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices zero and one are excluded by the source offset and by the explicit bound in the frozen target. Five is the first admissible modulus.",
+      "clause": "modulus-domain",
+      "conclusion": "The domain applies to the same conditional nonvanishing assertion for every index in the sequence.",
+      "definitions": "The modulus is a natural number, in agreement with the integer index of the OEIS sequence and its modular arithmetic.",
+      "dependencies": "The natural number type and its order relation are supplied by Mathlib. The index restriction requires only the OEIS offset.",
+      "hypotheses": "The OFFSET entry at line 184 is 2,4, so the first index is two. The first Lean implication expresses exactly the lower bound.",
+      "nonvacuity": "The natural index five satisfies both the lower bound and divisibility condition, so the domain of the question is inhabited.",
+      "quantifiers": "The opening words quantify over every natural modulus; the Lean universal binder ranges over all natural numbers.",
+      "scope_and_credit": "The index restriction belongs to the sequence definition, while Israel is credited for the conjecture on this domain in the 2024 comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial is defined even at zero and one. The summation interval and coprimality tests subsequently determine eligibility.",
+      "clause": "fifth-cyclotomic-polynomial",
+      "conclusion": "This value is used in the second coprimality test of the summation set, matching Phi(5,u) in the OEIS sequence heading.",
+      "definitions": "The fifth cyclotomic polynomial has exactly the displayed four positive powers and constant term one, as the fixed upstream phi5 definition also records.",
+      "dependencies": "The polynomial expansion follows the elementary identity for the fifth cyclotomic polynomial and agrees with the Maple cyclotomic call at source line 261.",
+      "hypotheses": "The definition holds for every natural u and needs no coprimality or primality assumption before evaluation.",
+      "nonvacuity": "For the candidate u equal to two at modulus five, the polynomial value is thirty-one, so both coprimality predicates hold.",
+      "quantifiers": "The polynomial is evaluated at each candidate natural representative u when the admissible set for a modulus is formed.",
+      "scope_and_credit": "The 2017 sequence definition specifies the fifth cyclotomic polynomial. The 2024 conjecture concerns the residue sum using this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint one is included for testing and the upper endpoint n is excluded. Zero is excluded consistently with its failure to be a unit for n at least two.",
+      "clause": "admissible-residues",
+      "conclusion": "The filtered finite set contains precisely the units of the residue ring whose fifth cyclotomic polynomial values are also units.",
+      "definitions": "Finset.Ico 1 n gives the integers from one through n minus one. Nat.Coprime expresses gcd equal to one, and the conjunction matches the two unit requirements.",
+      "dependencies": "The unit criterion modulo a positive integer is gcd equal to one. Mathlib provides finite intervals, filtering and natural coprimality.",
+      "hypotheses": "For n at least two, each residue class has one representative between zero and n minus one. The zero class fails the first unit test.",
+      "nonvacuity": "At modulus five the representatives two, three and four satisfy the two coprimality conditions, as recorded in the fixed archive Route.",
+      "quantifiers": "For every modulus the finite set collects each representative in the stated half-open interval satisfying the conjunction of both tests.",
+      "scope_and_credit": "The sequence heading and Maple code at source lines 131 and 261 define this set. The archive Motivation distinguishes its cardinality from its weighted sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The permitted range includes zero and excludes n. The finite sum convention also assigns zero to an empty admissible set.",
+      "clause": "least-nonnegative-remainder",
+      "conclusion": "The Lean remainder denotes exactly a(n) from the sequence heading and the modulo operation in the Maple code at source line 261.",
+      "definitions": "The natural finite sum is the sum of representatives themselves, and the natural remainder modulo positive n belongs to the integer interval from zero through n minus one.",
+      "dependencies": "Mathlib provides Finset.sum and natural modulo. The interpretation uses the residue representative convention supplied by the source.",
+      "hypotheses": "The condition n at least two ensures a positive modulus, which makes the natural remainder the unique least nonnegative representative.",
+      "nonvacuity": "The sequence has a well-defined least nonnegative residue at every positive modulus in its offset range, regardless of the number of eligible residues.",
+      "quantifiers": "For each modulus in the sequence the remainder is the sum of every member of its admissible set, each counted once.",
+      "scope_and_credit": "This clause preserves the original sequence value and its range. The conjecture concerns that value, as distinct from the companion counting sequence A290309.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible modulus is five and arbitrary higher multiples are retained. For moduli outside the divisibility condition the implication makes no demand.",
+      "clause": "israel-conditional-positivity",
+      "conclusion": "A natural remainder is positive if and only if it is nonzero. The final inequality therefore has exactly the requested direction and meaning.",
+      "definitions": "The expression on the right of the hypotheses is the natural least nonnegative residue of the exact finite sum of admissible units.",
+      "dependencies": "The equivalence of positive and nonzero for natural numbers justifies the conclusion. The fixed upstream theorem has the identical two hypotheses and expression.",
+      "hypotheses": "The Lean hypotheses are the OEIS index bound and five dividing the modulus. They impose no upper bound or additional factorization condition.",
+      "nonvacuity": "The divisibility condition is satisfiable at five and all its positive multiples, so the universal implication has genuine instances.",
+      "quantifiers": "The claim is universal over natural n at least two, with the condition of divisibility by five governing every instance.",
+      "scope_and_credit": "Israel posed the full claim in the first OEIS COMMENTS paragraph dated January 23, 2024. The later September 30, 2026 announcement credits Zhang and Ma with AI assistance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d17c3c9e90747a88fb64b5339d89fcf05f77063327a2c1cda92a82550b861b1b",
+  "repository": "lean4human/L4H-20261210-155456-5D26-IsraelA290322FifthCyclotomicResidueSum",
+  "reviewer_operation": "site-review-zGkDRGCC7zdOSiuuiMSrks4t-LJq2Mj_TxtIp3cKU08",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS sequence heading at source.html line 131 identifies the weighted sum of exactly the units whose fifth cyclotomic value is also a unit. OFFSET at line 184 begins at two, the original COMMENT at line 200 asks for positivity whenever five divides the index, and Maple at line 261 confirms the representative interval, both gcd tests and the final reduction modulo n. The frozen target contains each of these mathematical obligations, with positivity equivalent to nonzero natural remainder. The remaining COMMENT announces a later proof and the LINKS and CROSSREFS supply references rather than additional questions. The archive at lines 15–19 reproduces the original claim, while its stronger valuation result is additional proof evidence. The original registration and the separate later proof credit are supported by the source.",
+  "source_digest": "2258090c6b51a1e9c8ea8bb00c7ad5bb44b315ee2e1cf71ae310676ab352607e",
+  "target_id": "proposition"
+}

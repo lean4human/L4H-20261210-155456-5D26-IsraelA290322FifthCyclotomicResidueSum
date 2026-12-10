@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n\\ge 2$",
+      "id": "modulus-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Phi_5(u)=u^4+u^3+u^2+u+1$",
+      "id": "fifth-cyclotomic-polynomial",
+      "lean_fragment": "def a290322Phi5 (u : ℕ) : ℕ :=\n  u ^ 4 + u ^ 3 + u ^ 2 + u + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all integers $1\\le u<n$ with $\\gcd(u,n)=\\gcd(\\Phi_5(u),n)=1$",
+      "id": "admissible-residues",
+      "lean_fragment": "def a290322GoodUnits (n : ℕ) : Finset ℕ :=\n  (Finset.Ico 1 n).filter fun u => Nat.Coprime u n ∧ Nat.Coprime (a290322Phi5 u) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The value $a(n)$ lies in $\\{0,\\ldots,n-1\\}$.",
+      "id": "least-nonnegative-remainder",
+      "lean_fragment": "(∑ u ∈ a290322GoodUnits n, u) % n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)>0$ whenever $5\\mid n$.",
+      "id": "israel-conditional-positivity",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → 5 ∣ n → (∑ u ∈ a290322GoodUnits n, u) % n ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fbc7debbd95d718ea41cd9c11b65b621efbf42a7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the exact finite sum over natural representatives and expresses the conjectured positive residue as nonzero natural remainder. The two coprimality tests and the full modulus range are preserved.",
+      "credit": "Robert Israel proposed the conjecture in the first COMMENTS paragraph of OEIS A290322 on January 23, 2024. His September 30, 2026 comment credits Wenlin Zhang and Haobo Ma with AI assistance for the proof. The fixed Trureturing theorem residue_sum_ne_zero covers the complete conjecture.",
+      "motivation": "OEIS A290322 studies the sum modulo a modulus of its units whose fifth cyclotomic polynomial value is also a unit. Israel asked whether the resulting residue is positive for every modulus divisible by five in the sequence.",
+      "statement": "For each natural number $n\\ge 2$, put $\\Phi_5(u)=u^4+u^3+u^2+u+1$ and let $a(n)$ be the least nonnegative residue modulo $n$ of the sum of all integers $1\\le u<n$ with $\\gcd(u,n)=\\gcd(\\Phi_5(u),n)=1$. Prove that $a(n)>0$ whenever $5\\mid n$.",
+      "title": "Robert Israel’s conjecture on the fifth cyclotomic residue sum (OEIS A290322)"
+    },
+    "zh": {
+      "contribution": "冻结命题以自然数代表元上的有限和给出严格定义，以自然数取模后的余数非零表达原猜想的正性，完整保留两个互素条件与模数范围。",
+      "credit": "Robert Israel 于 2024 年 1 月 23 日在 OEIS A290322 的 COMMENTS 第一段提出猜想，并于 2026 年 9 月 30 日公告 Wenlin Zhang 和 Haobo Ma 在 AI 协助下完成证明。固定版本的 Trureturing 定理 residue_sum_ne_zero 覆盖完整猜想。",
+      "motivation": "OEIS A290322 研究模自然数的单位中，第五分圆多项式取值仍为单位的那些剩余类之和。Israel 猜想数列定义域内每个能被五整除的模数所对应的余数均为正。",
+      "statement": "对每个自然数 $n\\ge 2$，令 $\\Phi_5(u)=u^4+u^3+u^2+u+1$。将所有满足 $1\\le u<n$ 且 $\\gcd(u,n)=\\gcd(\\Phi_5(u),n)=1$ 的整数 $u$ 相加，以 $a(n)$ 表示所得和模 $n$ 的最小非负余数。证明当 $5\\mid n$ 时，$a(n)>0$。",
+      "title": "Robert Israel 的第五分圆多项式剩余和猜想（OEIS A290322）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155456-5D26-IsraelA290322FifthCyclotomicResidueSum",
+  "review_scope": {
+    "boundary_cases": "The source offset excludes zero and one, the finite interval excludes zero and n, and the least nonnegative residue may be zero. The conjecture addresses five and every higher positive multiple of five.",
+    "correspondence": {
+      "conclusion": "The finite sum modulo n is nonzero, equivalent to positive least nonnegative residue because the remainder is a natural number.",
+      "correspondence": "The frozen README, both actual published translations, the OEIS source and frozen Target.lean give the same complete mathematical proposition. The fixed upstream definitions and theorem have the same types, summation set, hypotheses and direction.",
+      "definitions": "The fifth cyclotomic polynomial, units whose polynomial values are units, the representatives from one through n minus one, and the natural remainder of their sum are represented by a290322Phi5, a290322GoodUnits, Finset.sum and natural modulo.",
+      "hypotheses": "The index is a natural number at least two, and five divides it. The two coprimality conditions determine each summand and correspond to the two unit conditions in the heading and Maple code.",
+      "reviewer": "site-review-zGkDRGCC7zdOSiuuiMSrks4t-LJq2Mj_TxtIp3cKU08",
+      "scope": "The first COMMENTS paragraph is the sole independent conjecture in the supplied OEIS entry. The companion sequence and stronger valuation result in the archive do not add an obligation to the original conjecture. The later proof announcement is credited separately.",
+      "source_statement": "OEIS A290322, sequence heading, OFFSET 2,4, and first COMMENTS paragraph dated January 23, 2024. The conjecture states that if n is divisible by five then a(n) is positive."
+    },
+    "dependencies": "The target uses Mathlib natural arithmetic, coprimality, finite intervals and sums. The proposed proof uses the precise fixed Trureturing declaration at revision 5c944556f920f3b2806b458e82866ad0544e7b5b. Server admission and repository CI provide formal verification.",
+    "domains": "Natural moduli n at least two. Representatives are natural numbers u with one less than or equal to u and u strictly below n. Modulo n uses the natural least nonnegative remainder.",
+    "nonvacuity": "Five is an allowed modulus and the admissible representatives two, three and four at that modulus provide a concrete nonempty instance.",
+    "preparer": "site-publication-fbc7debbd95d718ea41cd9c11b65b621efbf42a7",
+    "reviewer": "site-review-zGkDRGCC7zdOSiuuiMSrks4t-LJq2Mj_TxtIp3cKU08",
+    "source_sha256": "2258090c6b51a1e9c8ea8bb00c7ad5bb44b315ee2e1cf71ae310676ab352607e",
+    "target_digest": "f26f3a885728ba85c41bbdff654a8d0bf226f0f232dcee503ef1adca8d9a0632"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "OEIS A290322, first COMMENTS (%C) paragraph, January 23, 2024. The sequence heading and OFFSET (%O) specify the sum and its index range.",
+    "path": "README.md",
+    "prior_credit": "Robert Israel proposed the conjecture on January 23, 2024. His September 30, 2026 OEIS comment credits the proof to Wenlin Zhang and Haobo Ma with AI assistance. Their Trureturing theorem residue_sum_ne_zero proves the conjecture for every modulus in its stated range.",
+    "revision": "fbc7debbd95d718ea41cd9c11b65b621efbf42a7",
+    "sha256": "2258090c6b51a1e9c8ea8bb00c7ad5bb44b315ee2e1cf71ae310676ab352607e"
+  },
+  "source_digest": "2258090c6b51a1e9c8ea8bb00c7ad5bb44b315ee2e1cf71ae310676ab352607e",
+  "sources": {
+    "README.md": {
+      "sha256": "2258090c6b51a1e9c8ea8bb00c7ad5bb44b315ee2e1cf71ae310676ab352607e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef a290322Phi5 (u : ℕ) : ℕ :=\n  u ^ 4 + u ^ 3 + u ^ 2 + u + 1\n\ndef a290322GoodUnits (n : ℕ) : Finset ℕ :=\n  (Finset.Ico 1 n).filter fun u => Nat.Coprime u n ∧ Nat.Coprime (a290322Phi5 u) n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → 5 ∣ n → (∑ u ∈ a290322GoodUnits n, u) % n ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "f26f3a885728ba85c41bbdff654a8d0bf226f0f232dcee503ef1adca8d9a0632"
+  },
+  "target_id": "proposition"
+}
