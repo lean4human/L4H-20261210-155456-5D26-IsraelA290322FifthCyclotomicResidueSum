@@ -2,8 +2,13 @@
 import Target
 import D5.S3.Arith.CyclotomicFiveResidueSum
 
+open D5.S3.Arith.CyclotomicFiveResidueSum
+
 theorem wishpool_solution : wishpool_target_prop := by
-  simpa only [wishpool_target_prop, a290322GoodUnits, a290322Phi5,
-    D5.S3.Arith.CyclotomicFiveResidueSum.goodUnits,
-    D5.S3.Arith.CyclotomicFiveResidueSum.phi5] using
-    D5.S3.Arith.CyclotomicFiveResidueSum.residue_sum_ne_zero
+  intro n hn h5
+  have hUnits : a290322GoodUnits n = goodUnits n := by
+    ext u
+    simp only [a290322GoodUnits, goodUnits, Finset.mem_filter]
+    rfl
+  rw [hUnits]
+  exact residue_sum_ne_zero n hn h5
